@@ -2,6 +2,7 @@ services:
   - type: web
     name: tongtong-screen-relay
     runtime: docker
+    region: singapore
     plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
