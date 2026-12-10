@@ -8,4 +8,4 @@ services:
     healthCheckPath: /health
     envVars:
       - key: VIEWER_PIN
-        sync: false
+        generateValue: true
