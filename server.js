@@ -14,6 +14,7 @@ const SESSION_TTL_MS = 15 * 60 * 1000;
 const MAX_FRAME_BYTES = 850 * 1024;
 const sessions = new Map();
 const rateBuckets = new Map();
+let nextPersonNumber = 1;
 
 if (VIEWER_PIN.length < 10) {
   console.error('오류: .env의 VIEWER_PIN을 10자 이상의 임의 비밀번호로 설정하세요.');
@@ -100,7 +101,8 @@ app.get('/health', (_req, res) => res.json({ ok: true }));
 
 // The Android sender calls this only after the device owner starts Android's screen-capture flow.
 app.post('/api/create', limited, (req, res) => {
-  const deviceName = String(req.body?.deviceName || '동생1').trim().slice(0, 24) || '동생1';
+  const requestedName = String(req.body?.deviceName || '').trim().slice(0, 24);
+  const deviceName = requestedName || `사람${nextPersonNumber++}`;
   if (sessions.size >= 500) return res.status(503).json({ error: '현재 공유 세션이 많습니다. 잠시 후 다시 시도해 주세요.' });
   const code = makeCode();
   const senderToken = makeToken();
